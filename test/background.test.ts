@@ -106,7 +106,7 @@ describe("background config", () => {
 
 	it("registers builtin providers with valid unique defaults", () => {
 		const ids = listBackgroundProviders().map((item) => item.id);
-		expect(ids).toEqual(["image", "video", "wallpaper"]);
+		expect(ids).toEqual(["image", "video", "wallpaper", "life"]);
 		expect(new Set(ids).size).toBe(ids.length);
 		for (const id of ids) {
 			const provider = getBackgroundProvider(id);

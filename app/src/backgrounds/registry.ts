@@ -1,5 +1,6 @@
 import type { BackgroundProvider } from "./contract";
 import { imageBackgroundProvider } from "./providers/image";
+import { lifeBackgroundProvider } from "./providers/life";
 import { videoBackgroundProvider } from "./providers/video";
 import { wallpaperBackgroundProvider } from "./providers/wallpaper";
 
@@ -7,6 +8,7 @@ export const backgroundProviders: ReadonlyArray<BackgroundProvider> = [
 	imageBackgroundProvider,
 	videoBackgroundProvider,
 	wallpaperBackgroundProvider,
+	lifeBackgroundProvider,
 ];
 
 const providerMap = new Map<string, BackgroundProvider>(
