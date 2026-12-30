@@ -1,0 +1,205 @@
+.Description {
+	display: block;
+	margin-bottom: 4px;
+	line-height: 1.5;
+	opacity: 0.75;
+}
+
+.InlineRow {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.InlineRow input[type="text"] {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	margin: 4px 0;
+}
+
+.InlineRow button {
+	flex: none;
+	margin: 4px 0;
+	white-space: nowrap;
+}
+
+.MediaRow {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin: 8px 0;
+}
+
+.Preview,
+.PreviewEmpty {
+	width: 180px;
+	height: 100px;
+	border-radius: 6px;
+	flex: none;
+}
+
+.Preview {
+	display: block;
+	object-fit: cover;
+	background-color: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.PreviewEmpty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px dashed rgba(255, 255, 255, 0.28);
+	font-size: 12px;
+	opacity: 0.7;
+	color: var(--color-primary);
+}
+
+.MediaControls {
+	flex: 1;
+	min-width: 0;
+}
+
+.Hint {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	line-height: 1.5;
+	opacity: 0.75;
+	color: var(--color-primary);
+}
+
+.Warning {
+	display: block;
+	margin-top: 2px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #ffbf9e;
+}
+
+.TextArea {
+	min-height: 96px;
+	height: auto;
+}
+
+.SliderRow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 8px 0;
+}
+
+.SliderRow input[type="range"] {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	height: 6px;
+	background-color: transparent;
+	accent-color: var(--color-accent);
+}
+
+.SliderValue {
+	flex: none;
+	min-width: 48px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-primary);
+}
+
+.ColorRow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 8px 0;
+}
+
+.ColorRow input[type="color"] {
+	width: 56px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 4px;
+	background-color: transparent;
+}
+
+.ColorValue {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	color: var(--color-primary);
+}
+
+.MediaList {
+	margin: 8px 0;
+}
+
+.MediaListItems {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.MediaListItem {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: 6px;
+	background-color: rgba(0, 0, 0, 0.18);
+}
+
+.MediaListItem button {
+	flex: none;
+	padding: 4px 10px;
+	font-size: 12px;
+}
+
+.Thumb {
+	width: 64px;
+	height: 40px;
+	border-radius: 4px;
+	overflow: hidden;
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(0, 0, 0, 0.25);
+	font-size: 10px;
+	color: var(--color-primary);
+	opacity: 0.85;
+}
+
+.Thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.MediaListName {
+	flex: 1;
+	min-width: 0;
+	font-size: 12px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--color-primary);
+}
+
+.StatusRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 8px 0 20px;
+	color: var(--color-primary);
+}
+
+.StatusRow button {
+	flex: none;
+}

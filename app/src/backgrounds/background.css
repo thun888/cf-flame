@@ -1,0 +1,46 @@
+#flame-background {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background-color: var(--color-background);
+	display: none;
+}
+
+html[data-flame-background="active"] #flame-background {
+	display: block;
+}
+
+html[data-flame-background="active"] body {
+	background-color: transparent;
+}
+
+html[data-flame-background="active"] #root {
+	position: relative;
+	z-index: 1;
+}
+
+.flame-bg-provider {
+	position: absolute;
+	inset: 0;
+	filter: blur(var(--flame-bg-blur, 0px)) saturate(var(--flame-bg-saturate, 100%));
+	transform: translateZ(0);
+}
+
+.flame-bg-overlay {
+	position: absolute;
+	inset: 0;
+	background-color: #000;
+	opacity: var(--flame-bg-dim, 0.35);
+}
+
+@media print {
+	#flame-background {
+		display: none !important;
+	}
+
+	html[data-flame-background="active"] body {
+		background-color: var(--color-background);
+	}
+}

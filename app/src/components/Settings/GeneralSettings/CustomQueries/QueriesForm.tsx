@@ -1,0 +1,114 @@
+import type { ChangeEvent, FormEvent } from "react";
+import { useState, useEffect } from "react";
+
+import { useDispatch } from "react-redux";
+import { bindActionCreators } from "redux";
+import { actionCreators } from "../../../../store";
+
+import type { Query } from "../../../../interfaces";
+
+import { Button, InputGroup, ModalForm } from "../../../UI";
+
+interface Props {
+	modalHandler: () => void;
+	query?: Query;
+}
+
+export const QueriesForm = (props: Props): JSX.Element => {
+	const dispatch = useDispatch();
+	const { addQuery, updateQuery } = bindActionCreators(actionCreators, dispatch);
+
+	const { modalHandler, query } = props;
+
+	const [formData, setFormData] = useState<Query>({
+		name: "",
+		prefix: "",
+		template: "",
+	});
+
+	const inputChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
+		const { name, value } = e.target;
+
+		setFormData({
+			...formData,
+			[name]: value,
+		});
+	};
+
+	const formHandler = (e: FormEvent) => {
+		e.preventDefault();
+
+		if (query) {
+			updateQuery(formData, query.prefix);
+		} else {
+			addQuery(formData);
+		}
+
+		// close modal
+		modalHandler();
+
+		// clear form
+		setFormData({
+			name: "",
+			prefix: "",
+			template: "",
+		});
+	};
+
+	useEffect(() => {
+		if (query) {
+			setFormData(query);
+		} else {
+			setFormData({
+				name: "",
+				prefix: "",
+				template: "",
+			});
+		}
+	}, [query]);
+
+	return (
+		<ModalForm modalHandler={modalHandler} formHandler={formHandler}>
+			<InputGroup>
+				<label htmlFor="name">名称</label>
+				<input
+					type="text"
+					name="name"
+					id="name"
+					placeholder="Google"
+					required
+					value={formData.name}
+					onChange={(e) => inputChangeHandler(e)}
+				/>
+			</InputGroup>
+
+			<InputGroup>
+				<label htmlFor="name">前缀</label>
+				<input
+					type="text"
+					name="prefix"
+					id="prefix"
+					placeholder="g"
+					required
+					value={formData.prefix}
+					onChange={(e) => inputChangeHandler(e)}
+				/>
+			</InputGroup>
+
+			<InputGroup>
+				<label htmlFor="name">搜索模板（查询 URL 前缀）</label>
+				<input
+					type="text"
+					name="template"
+					id="template"
+					placeholder="https://www.google.com/search?q="
+					required
+					value={formData.template}
+					onChange={(e) => inputChangeHandler(e)}
+				/>
+			</InputGroup>
+
+			{query ? <Button>更新搜索引擎</Button> : <Button>添加搜索引擎</Button>}
+		</ModalForm>
+	);
+};

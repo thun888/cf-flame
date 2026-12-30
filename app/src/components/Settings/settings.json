@@ -1,0 +1,36 @@
+{
+	"routes": [
+		{
+			"name": "主题",
+			"dest": "/settings"
+		},
+		{
+			"name": "通用",
+			"dest": "/settings/general"
+		},
+		{
+			"name": "界面",
+			"dest": "/settings/interface"
+		},
+		{
+			"name": "背景",
+			"dest": "/settings/background"
+		},
+		{
+			"name": "天气",
+			"dest": "/settings/weather"
+		},
+		{
+			"name": "自定义 CSS",
+			"dest": "/settings/css"
+		},
+		{
+			"name": "同步",
+			"dest": "/settings/sync"
+		},
+		{
+			"name": "应用与登录",
+			"dest": "/settings/app"
+		}
+	]
+}

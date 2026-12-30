@@ -1,0 +1,47 @@
+{
+	"name": "cf-flame",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"check": "cf workers types && vp check",
+		"format": "vp fmt",
+		"test": "vp test",
+		"typecheck": "cf workers types && vp check --no-fmt --no-lint"
+	},
+	"dependencies": {
+		"@mdi/js": "6.9.96",
+		"@mdi/react": "1.6.1",
+		"external-svg-loader": "1.7.1",
+		"playwright-core": "^1.66.1",
+		"react": "18.3.1",
+		"react-beautiful-dnd": "13.1.1",
+		"react-dom": "18.3.1",
+		"react-redux": "8.1.3",
+		"react-router-dom": "5.3.4",
+		"redux": "4.2.1",
+		"redux-thunk": "2.4.2",
+		"skycons-ts": "0.2.0"
+	},
+	"devDependencies": {
+		"@cloudflare/oxlint-config": "0.3.0",
+		"@cloudflare/vite-plugin": "^2.0.0",
+		"@cloudflare/vitest-plugin": "^1.8.3",
+		"@types/react": "18.3.12",
+		"@types/react-beautiful-dnd": "13.1.8",
+		"@types/react-dom": "18.3.1",
+		"@types/react-redux": "7.1.33",
+		"@types/react-router-dom": "5.3.3",
+		"@vitejs/plugin-react": "^6.4.0",
+		"cf": "^1.4.0",
+		"typescript": "^7.0.2",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+		"vite-plus": "1.10.0",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": "^22.19.0 || ^24.11.0 || >=26.0.0"
+	}
+}

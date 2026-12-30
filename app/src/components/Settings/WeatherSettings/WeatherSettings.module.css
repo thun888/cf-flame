@@ -1,0 +1,168 @@
+.CitySearchRow {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+.CitySearchRow input[type="text"] {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	margin: 0;
+	height: 40px;
+}
+
+.CitySearchRow button {
+	flex: none;
+	margin: 0;
+	padding: 0 18px;
+	height: 40px;
+	white-space: nowrap;
+	border-color: var(--color-accent);
+	background-color: var(--color-accent);
+	color: var(--color-background);
+	font-weight: 500;
+	transition:
+		filter 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.CitySearchRow button:hover,
+.CitySearchRow button:focus-visible {
+	background-color: var(--color-accent);
+	color: var(--color-background);
+	filter: brightness(0.92);
+	outline: none;
+}
+
+.ResultsPanel {
+	margin-top: 4px;
+	border: 1px solid rgba(128, 128, 128, 0.28);
+	border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: rgba(128, 128, 128, 0.08);
+	background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.ResultsMeta {
+	padding: 7px 12px;
+	font-size: 12px;
+	opacity: 0.65;
+	color: var(--color-primary);
+	border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+	border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.ResultsList {
+	max-height: 300px;
+	overflow-y: auto;
+}
+
+.ResultsList::-webkit-scrollbar {
+	width: 6px;
+}
+
+.ResultsList::-webkit-scrollbar-thumb {
+	border-radius: 999px;
+	background-color: rgba(128, 128, 128, 0.4);
+	background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.ResultItem {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	padding: 9px 12px;
+	border: none;
+	background: transparent;
+	color: var(--color-primary);
+	text-align: left;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease;
+}
+
+.ResultItem + .ResultItem {
+	border-top: 1px solid rgba(128, 128, 128, 0.16);
+	border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.ResultItem:hover,
+.ResultItem:focus-visible {
+	background-color: rgba(128, 128, 128, 0.16);
+	background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+	outline: none;
+}
+
+.ResultItemSelected {
+	background-color: rgba(128, 128, 128, 0.12);
+	background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.ResultMain {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.ResultName {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.35;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ResultRegion {
+	font-size: 12px;
+	line-height: 1.35;
+	opacity: 0.62;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ResultId {
+	flex: none;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	letter-spacing: 0.2px;
+	color: var(--color-primary);
+	opacity: 0.75;
+	background-color: rgba(128, 128, 128, 0.16);
+	background-color: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+@media (max-width: 420px) {
+	.CitySearchRow {
+		flex-wrap: wrap;
+	}
+
+	.CitySearchRow button {
+		width: 100%;
+	}
+}
+
+.NoResults {
+	margin-top: 6px;
+	padding: 10px 12px;
+	border: 1px dashed rgba(128, 128, 128, 0.35);
+	border: 1px dashed color-mix(in srgb, var(--color-primary) 28%, transparent);
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--color-primary);
+	background-color: rgba(128, 128, 128, 0.06);
+	background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+	opacity: 0.85;
+}

@@ -1,0 +1,32 @@
+import type { ActionType } from "../action-types";
+import type { Config, Query } from "../../interfaces";
+
+export interface GetConfigAction {
+	type: ActionType.getConfig;
+	payload: Config;
+}
+
+export interface UpdateConfigAction {
+	type: ActionType.updateConfig;
+	payload: Config;
+}
+
+export interface FetchQueriesAction {
+	type: ActionType.fetchQueries;
+	payload: Array<Query>;
+}
+
+export interface AddQueryAction {
+	type: ActionType.addQuery;
+	payload: Query;
+}
+
+export interface DeleteQueryAction {
+	type: ActionType.deleteQuery;
+	payload: Array<Query>;
+}
+
+export interface UpdateQueryAction {
+	type: ActionType.updateQuery;
+	payload: Array<Query>;
+}
