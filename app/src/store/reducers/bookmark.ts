@@ -214,6 +214,16 @@ export const bookmarksReducer = (
 			};
 		}
 
+		case ActionType.importContent: {
+			return {
+				...state,
+				loading: false,
+				categories: action.payload.categories,
+				categoryInEdit: null,
+				bookmarkInEdit: null,
+			};
+		}
+
 		case ActionType.sortBookmarks: {
 			const categoryIdx = state.categories.findIndex(
 				(category) => category.id === action.payload.categoryId,

@@ -88,6 +88,14 @@ export const appsReducer = (state: AppsState = initialState, action: Action): Ap
 			};
 		}
 
+		case ActionType.importContent: {
+			return {
+				...state,
+				loading: false,
+				apps: action.payload.apps,
+			};
+		}
+
 		default:
 			return state;
 	}

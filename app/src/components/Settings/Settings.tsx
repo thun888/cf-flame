@@ -15,6 +15,7 @@ import { AppDetails } from "./AppDetails/AppDetails";
 import { StyleSettings } from "./StyleSettings/StyleSettings";
 import { GeneralSettings } from "./GeneralSettings/GeneralSettings";
 import { SyncSettings } from "./SyncSettings/SyncSettings";
+import { AiImportSettings } from "./AiImportSettings/AiImportSettings";
 
 // UI
 import { Container, Headline } from "../UI";
@@ -55,6 +56,7 @@ export const Settings = (): JSX.Element => {
 						<Route path="/settings/general" component={GeneralSettings} />
 						<Route path="/settings/interface" component={UISettings} />
 						<Route path="/settings/sync" component={SyncSettings} />
+						<Route path="/settings/ai-import" component={AiImportSettings} />
 						<Route path="/settings/css" component={StyleSettings} />
 						<Route path="/settings/app" component={AppDetails} />
 					</Switch>

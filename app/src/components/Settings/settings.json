@@ -29,6 +29,10 @@
 			"dest": "/settings/sync"
 		},
 		{
+			"name": "AI 导入",
+			"dest": "/settings/ai-import"
+		},
+		{
 			"name": "应用与登录",
 			"dest": "/settings/app"
 		}

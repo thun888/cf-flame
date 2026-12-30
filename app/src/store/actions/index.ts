@@ -50,6 +50,8 @@ import type {
 
 import type { AuthErrorAction, AutoLoginAction, LoginAction, LogoutAction } from "./auth";
 
+import type { ImportContentAction } from "./content";
+
 export type Action =
 	// Theme
 	| SetThemeAction
@@ -93,6 +95,8 @@ export type Action =
 	| SetEditBookmarkAction
 	| ReorderBookmarksAction
 	| SortBookmarksAction
+	// Content
+	| ImportContentAction
 	// Auth
 	| LoginAction
 	| LogoutAction

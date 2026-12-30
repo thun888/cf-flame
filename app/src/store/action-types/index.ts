@@ -47,6 +47,8 @@ export enum ActionType {
 	setEditBookmark = "SET_EDIT_BOOKMARK",
 	reorderBookmarks = "REORDER_BOOKMARKS",
 	sortBookmarks = "SORT_BOOKMARKS",
+	// CONTENT IMPORT
+	importContent = "IMPORT_CONTENT",
 	// AUTH
 	login = "LOGIN",
 	logout = "LOGOUT",

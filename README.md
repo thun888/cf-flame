@@ -7,28 +7,29 @@ Flame 的 Cloudflare Workers 本地优先移植版：保留原 Flame（React + R
 
 ## 功能完成度
 
-| 原 Flame 能力                                                                       | 状态          | 说明                                                                                                                                    |
-| ----------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 应用 CRUD / 置顶 / 排序 / 拖拽 / 自定义图标                                         | ✅            | 图标上传转 base64 dataURI 内联进快照                                                                                                    |
-| 书签与分类 CRUD / 置顶 / 排序 / 拖拽                                                | ✅            | 分类内嵌 bookmarks，保持原前端结构                                                                                                      |
-| 搜索栏：本地过滤 + 13 个内置搜索引擎（含 Bing）+ 自定义搜索引擎                     | ✅            | 纯前端本地过滤，设置页可增删改自定义 provider                                                                                           |
-| 主题：16 套内置配色 + 自定义主题 CRUD + 预览应用                                    | ✅            | 内置主题为前端常量，自定义主题进快照                                                                                                    |
-| 自定义 CSS                                                                          | ✅            | 存于 `config.customCss`，通过 `<style>` 注入                                                                                            |
-| 全局背景系统                                                                        | ✅            | 图片 / 视频 / 壁纸轮播三种内置 Provider；设置页自动生成配置表单；本地素材存 IndexedDB 不同步；Provider 契约见 `docs/背景系统规范.md`    |
-| PWA                                                                                 | ✅            | 前端 Service Worker 预缓存应用外壳与字体、离线启动与直接路由、可安装 Manifest、安装按钮与更新提示；`/api/*` 不缓存，Worker 仍只负责同步 |
-| 通知中心                                                                            | ✅            | 本地操作、同步冲突/恢复/离线提示                                                                                                        |
-| 设置项：General / Interface / Weather / CSS / App                                   | ✅            | Docker/K8s 设置页移除（纯服务端能力，按 PLAN §4.3 排除）                                                                                |
-| 鉴权                                                                                | ✅            | 单用户 Bearer token（`FLAME_TOKEN` secret），token 存 IndexedDB meta                                                                    |
-| 本地优先持久化                                                                      | ✅            | IndexedDB（snapshot / meta / conflicts / cache 四个 store），`navigator.storage.persist()`                                              |
-| 显式迁移链                                                                          | ✅            | `v0 → v1` 纯函数 + fixtures 测试，失败自动备份原数据并提示                                                                              |
-| 同步引擎                                                                            | ✅            | 409 冲突检测、LWW 仲裁、败方自动入 conflict backups、指数退避重试、离线补传                                                             |
-| 多标签页协调                                                                        | ✅            | Web Locks 选唯一写者 + BroadcastChannel 广播重载；无 Web Locks 时靠服务端 409 兜底                                                      |
-| 设置页同步面板（七项）                                                              | ✅            | 自动同步开关 / 立即同步 / 从云端恢复 / 恢复上一版本 / 上传到云端 / 导出 JSON / 导入 JSON                                                |
-| 恢复上一版本                                                                        | ✅            | `GET /api/sync/prev` → 应用到 store+IDB → 广播其他标签 → overwrite 写回云端                                                             |
-| 冲突备份查看/下载                                                                   | ✅            | 设置页列出 `conflicts` store，可下载 JSON、删除                                                                                         |
-| 界面与文案                                                                          | ✅            | 完整简体中文：页面、表单、通知、校验、同步/天气面板、内置主题名、默认问候语/星期/月份                                                   |
-| QWeather 天气                                                                       | ✅            | 客户端直连 `/v7/weather/now` + GeoAPI 城市搜索、IDB 缓存 600s、stale-on-error + 「Updated xm ago」角标；Worker 保留无状态透传兜底       |
-| Docker / K8s label 自动发现、socket.io 推送、Sequelize/Express、weatherapi 定时任务 | ❌ 按计划排除 | 纯服务端能力不迁移                                                                                                                      |
+| 原 Flame 能力                                                                       | 状态          | 说明                                                                                                                                                    |
+| ----------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 应用 CRUD / 置顶 / 排序 / 拖拽 / 自定义图标                                         | ✅            | 图标上传转 base64 dataURI 内联进快照                                                                                                                    |
+| 书签与分类 CRUD / 置顶 / 排序 / 拖拽                                                | ✅            | 分类内嵌 bookmarks，保持原前端结构                                                                                                                      |
+| 搜索栏：本地过滤 + 13 个内置搜索引擎（含 Bing）+ 自定义搜索引擎                     | ✅            | 纯前端本地过滤，设置页可增删改自定义 provider                                                                                                           |
+| 主题：16 套内置配色 + 自定义主题 CRUD + 预览应用                                    | ✅            | 内置主题为前端常量，自定义主题进快照                                                                                                                    |
+| 自定义 CSS                                                                          | ✅            | 存于 `config.customCss`，通过 `<style>` 注入                                                                                                            |
+| 全局背景系统                                                                        | ✅            | 图片 / 视频 / 壁纸轮播三种内置 Provider；设置页自动生成配置表单；本地素材存 IndexedDB 不同步；Provider 契约见 `docs/背景系统规范.md`                    |
+| PWA                                                                                 | ✅            | 前端 Service Worker 预缓存应用外壳与字体、离线启动与直接路由、可安装 Manifest、安装按钮与更新提示；`/api/*` 不缓存，Worker 仍只负责同步                 |
+| AI 批量导入与 Skill                                                                 | ✅            | 内置 `flame-data-import` Skill 可在前端复制；粘贴 AI 生成的 `flame-import` JSON 批量导入应用/分类/书签，支持合并去重与替换（先备份）；也可粘贴备份 JSON |
+| 通知中心                                                                            | ✅            | 本地操作、同步冲突/恢复/离线提示                                                                                                                        |
+| 设置项：General / Interface / Weather / CSS / App                                   | ✅            | Docker/K8s 设置页移除（纯服务端能力，按 PLAN §4.3 排除）                                                                                                |
+| 鉴权                                                                                | ✅            | 单用户 Bearer token（`FLAME_TOKEN` secret），token 存 IndexedDB meta                                                                                    |
+| 本地优先持久化                                                                      | ✅            | IndexedDB（snapshot / meta / conflicts / cache 四个 store），`navigator.storage.persist()`                                                              |
+| 显式迁移链                                                                          | ✅            | `v0 → v1` 纯函数 + fixtures 测试，失败自动备份原数据并提示                                                                                              |
+| 同步引擎                                                                            | ✅            | 409 冲突检测、LWW 仲裁、败方自动入 conflict backups、指数退避重试、离线补传                                                                             |
+| 多标签页协调                                                                        | ✅            | Web Locks 选唯一写者 + BroadcastChannel 广播重载；无 Web Locks 时靠服务端 409 兜底                                                                      |
+| 设置页同步面板（七项）                                                              | ✅            | 自动同步开关 / 立即同步 / 从云端恢复 / 恢复上一版本 / 上传到云端 / 导出 JSON / 导入 JSON                                                                |
+| 恢复上一版本                                                                        | ✅            | `GET /api/sync/prev` → 应用到 store+IDB → 广播其他标签 → overwrite 写回云端                                                                             |
+| 冲突备份查看/下载                                                                   | ✅            | 设置页列出 `conflicts` store，可下载 JSON、删除                                                                                                         |
+| 界面与文案                                                                          | ✅            | 完整简体中文：页面、表单、通知、校验、同步/天气面板、内置主题名、默认问候语/星期/月份                                                                   |
+| QWeather 天气                                                                       | ✅            | 客户端直连 `/v7/weather/now` + GeoAPI 城市搜索、IDB 缓存 600s、stale-on-error + 「Updated xm ago」角标；Worker 保留无状态透传兜底                       |
+| Docker / K8s label 自动发现、socket.io 推送、Sequelize/Express、weatherapi 定时任务 | ❌ 按计划排除 | 纯服务端能力不迁移                                                                                                                                      |
 
 ## 目录结构
 
@@ -207,6 +208,15 @@ meta store 键：`token`、`revision`、`dirty`、`autoSync`、`lastSyncedAt`。
 - 更新：新构建生成新的 `/sw.js`（`_headers` 设置为 no-cache），安装后自动激活并接管页面；已受控页面收到版本变更时在前端提示刷新。
 - 离线可用性：应用外壳、背景本地素材、设置与业务数据均在浏览器本地（IndexedDB/localStorage）；离线期间继续本地编辑，恢复网络后由前端同步引擎补传，Worker 不参与除鉴权与快照同步之外的逻辑。
 - 入口：`app/src/libs/pwa.ts` 注册并管理安装提示与状态；设置 → 应用与登录 → 「安装为应用（PWA）」可查看状态并触发安装。
+
+## AI 批量导入与 Skill
+
+- Skill 源文件：`skills/flame-data-import/SKILL.md`（含 frontmatter 与字段规范），构建时通过 `?raw` 内联到前端；页面位于 **设置 → AI 导入**，可预览并一键复制，也支持「复制 Skill + 当前数据」把现有应用/书签一并给 AI 做去重参考。
+- 导入格式：`format: "flame-import"`、`version: 1`，顶层仅允许 `apps`、`categories`；应用与书签支持 `name` / `url` / `icon` / `description` / `pinned`。站点自动生成 ID、时间戳与排序号，拒绝表外字段与危险协议（`javascript:`、`data:`、`vbscript:`、`file:`）。
+- 粘贴解析：支持直接 JSON、Markdown 代码块，以及带说明文字的 AI 回复；自动识别 `schemaVersion` 备份 JSON 并走备份导入流程。
+- 导入方式：**合并**（保留现有数据，应用按网址去重，分类按名称合并且书签在分类内按网址去重）与**替换**（替换现有应用与书签，主题/设置/搜索引擎不变，替换前自动写入 `before-import` 冲突备份）。
+- 导入通过单次 `IMPORT_CONTENT` action 更新 Redux，经现有 Persistence Middleware 落 IndexedDB；未登录也可本地导入，登录后按现有同步/冲突协议推送；全部逻辑在前端，Worker 无改动。
+- 核心实现：`app/src/libs/aiImport.ts`（解析/校验/合并）、`app/src/libs/aiSkill.ts`、`app/src/libs/syncEngine.ts#importDataText`、`app/src/components/Settings/AiImportSettings/`。
 
 ## 安全说明与已知边界
 

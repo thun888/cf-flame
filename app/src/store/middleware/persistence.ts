@@ -28,6 +28,7 @@ const PERSISTED_ACTIONS: ReadonlySet<string> = new Set([
 	ActionType.reorderBookmarks,
 	ActionType.sortBookmarks,
 	ActionType.updateConfig,
+	ActionType.importContent,
 	ActionType.addQuery,
 	ActionType.deleteQuery,
 	ActionType.updateQuery,

@@ -5,6 +5,8 @@ import { ActionType } from "../store/action-types";
 import type { State } from "../store/reducers";
 import { parsePABToTheme } from "../utility/parseTheme";
 import { storeUIConfig } from "../utility/storeUIConfig";
+import type { ImportMode, ImportSummary } from "./aiImport";
+import { applyImportBundle, parseImportText } from "./aiImport";
 import { apiFetchPrev, apiFetchSync, apiPutSync } from "./apiClient";
 import type { ApiError } from "./apiClient";
 import { bus } from "./bus";
@@ -814,6 +816,40 @@ class SyncEngine {
 			void this.uploadOverwrite();
 		}
 		return { ok: true, migratedFrom: migrated.fromVersion };
+	}
+
+	async importDataText(
+		text: string,
+		mode: ImportMode,
+	): Promise<OperationResult & { summary?: ImportSummary; migratedFrom?: number }> {
+		const parsed = parseImportText(text);
+		if (!parsed.ok) {
+			return { ok: false, code: parsed.code, message: parsed.message };
+		}
+		if (parsed.kind === "snapshot") {
+			return this.importBackupJSON(JSON.stringify(parsed.value));
+		}
+		const store = this.store;
+		if (!store) {
+			return { ok: false, code: "NOT_READY", message: "应用尚未初始化，请稍后重试。" };
+		}
+		if (mode === "replace") {
+			const current = await this.loadSnapshot();
+			if (current) {
+				await repository.addConflict(current, "before-import");
+			}
+		}
+		const state = store.getState();
+		const result = applyImportBundle(
+			parsed.bundle,
+			{ apps: state.apps.apps, categories: state.bookmarks.categories },
+			mode,
+		);
+		store.dispatch({
+			type: ActionType.importContent,
+			payload: { apps: result.apps, categories: result.categories },
+		});
+		return { ok: true, summary: result.summary };
 	}
 }
 

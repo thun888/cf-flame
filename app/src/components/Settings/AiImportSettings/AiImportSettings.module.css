@@ -1,0 +1,120 @@
+.Lead {
+	color: var(--color-primary);
+	line-height: 1.7;
+	margin-bottom: 18px;
+	opacity: 0.9;
+}
+
+.SectionTitle {
+	color: var(--color-primary);
+	font-size: 16px;
+	font-weight: 500;
+	margin: 0 0 10px;
+}
+
+.SkillCard {
+	border: 1px solid rgba(128, 128, 128, 0.28);
+	border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+	border-radius: 8px;
+	padding: 12px;
+	margin-bottom: 22px;
+	background-color: rgba(128, 128, 128, 0.06);
+	background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+.SkillHeader {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.SkillMeta {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	color: var(--color-primary);
+	min-width: 0;
+}
+
+.SkillMeta strong {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.SkillMeta span {
+	font-size: 12px;
+	opacity: 0.75;
+	line-height: 1.5;
+}
+
+.SkillActions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.SkillPreview {
+	margin: 0;
+	max-height: 300px;
+	overflow: auto;
+	padding: 12px;
+	border-radius: 6px;
+	background-color: rgba(0, 0, 0, 0.22);
+	background-color: color-mix(in srgb, var(--color-background) 55%, #000);
+	color: var(--color-primary);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.JsonInput {
+	min-height: 220px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.Actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 4px 0 16px;
+}
+
+.ErrorBox,
+.ResultBox {
+	padding: 10px 12px;
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.6;
+	margin-bottom: 14px;
+	color: var(--color-primary);
+	word-break: break-word;
+}
+
+.ErrorBox {
+	border: 1px solid var(--color-accent);
+	background-color: rgba(128, 128, 128, 0.12);
+	background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.ResultBox {
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border: 1px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
+	background-color: rgba(128, 128, 128, 0.08);
+	background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.Hint {
+	color: var(--color-primary);
+	font-size: 12px;
+	line-height: 1.6;
+	opacity: 0.75;
+	margin-top: 8px;
+}
