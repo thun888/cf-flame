@@ -3,6 +3,7 @@ import { Fragment } from "react";
 // UI
 import { SettingsHeadline } from "../../UI";
 import { AuthForm } from "./AuthForm/AuthForm";
+import { PwaSection } from "./PwaSection/PwaSection";
 import classes from "./AppDetails.module.css";
 
 // Store
@@ -19,6 +20,9 @@ export const AppDetails = (): JSX.Element => {
 		<Fragment>
 			<SettingsHeadline text="身份验证" />
 			<AuthForm />
+
+			<hr className={classes.separator} />
+			<PwaSection />
 
 			{isAuthenticated && (
 				<Fragment>

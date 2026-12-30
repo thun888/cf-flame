@@ -1,10 +1,26 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import workersLint from "@cloudflare/oxlint-config/vite-plus";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import type { Plugin } from "vite";
 import { defineConfig } from "vite-plus";
 
+function pwaServiceWorker(): Plugin {
+	const templatePath = fileURLToPath(new URL("./app/pwa/sw.js", import.meta.url));
+	return {
+		name: "flame-pwa-service-worker",
+		apply: "build",
+		generateBundle() {
+			const version = Date.now().toString(36);
+			const source = readFileSync(templatePath, "utf8").replaceAll("__FLAME_SW_VERSION__", version);
+			this.emitFile({ type: "asset", fileName: "sw.js", source });
+		},
+	};
+}
+
 export default defineConfig({
-	plugins: [react(), cloudflare()],
+	plugins: [react(), cloudflare(), pwaServiceWorker()],
 	publicDir: "app/public",
 	fmt: { useTabs: true },
 	lint: {
