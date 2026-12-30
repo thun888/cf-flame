@@ -12,6 +12,7 @@ export interface ParsedAppInput {
 	url: string;
 	icon: string;
 	description: string;
+	groupId: string;
 	isPublic: boolean;
 }
 
@@ -32,11 +33,13 @@ export async function parseAppFormData(formData: FormData): Promise<ParsedAppInp
 		icon = iconFile;
 	}
 	const isPublicRaw = formData.get("isPublic");
+	const groupIdRaw = formData.get("groupId");
 	return {
 		name: String(formData.get("name") ?? ""),
 		url: String(formData.get("url") ?? ""),
 		icon,
 		description: String(formData.get("description") ?? ""),
+		groupId: groupIdRaw === null ? "" : String(groupIdRaw),
 		isPublic: isPublicRaw === null ? true : isPublicRaw === "1" || isPublicRaw === "true",
 	};
 }

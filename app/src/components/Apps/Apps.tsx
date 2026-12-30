@@ -14,9 +14,10 @@ import classes from "./Apps.module.css";
 import { Headline, Spinner, ActionButton, Modal, Container } from "../UI";
 
 // Subcomponents
-import { AppGrid } from "./AppGrid/AppGrid";
+import { AppGroupsGrid } from "./AppGroupsGrid/AppGroupsGrid";
 import { AppForm } from "./AppForm/AppForm";
 import { AppTable } from "./AppTable/AppTable";
+import { AppGroupManager } from "./AppGroupManager/AppGroupManager";
 
 // Utils
 import type { State } from "../../store/reducers";
@@ -30,7 +31,7 @@ interface Props {
 export const Apps = (props: Props): JSX.Element => {
 	// Get Redux state
 	const {
-		apps: { apps, loading },
+		apps: { apps, groups, loading },
 	} = useSelector((state: State) => state);
 
 	// Get Redux action creators
@@ -46,6 +47,7 @@ export const Apps = (props: Props): JSX.Element => {
 
 	// Form
 	const [modalIsOpen, setModalIsOpen] = useState(false);
+	const [groupsModalIsOpen, setGroupsModalIsOpen] = useState(false);
 	const [showTable, setShowTable] = useState(false);
 
 	// Form actions
@@ -68,6 +70,10 @@ export const Apps = (props: Props): JSX.Element => {
 				<AppForm modalHandler={toggleModal} />
 			</Modal>
 
+			<Modal isOpen={groupsModalIsOpen} setIsOpen={setGroupsModalIsOpen}>
+				<AppGroupManager modalHandler={() => setGroupsModalIsOpen(false)} />
+			</Modal>
+
 			<Headline title="全部应用" subtitle={<Link to="/">返回主页</Link>} />
 
 			<div className={classes.ActionsContainer}>
@@ -80,13 +86,14 @@ export const Apps = (props: Props): JSX.Element => {
 					}}
 				/>
 				<ActionButton name="编辑" icon="mdiPencil" handler={toggleEdit} />
+				<ActionButton name="分组" icon="mdiFolderCog" handler={() => setGroupsModalIsOpen(true)} />
 			</div>
 
 			<div className={classes.Apps}>
 				{loading ? (
 					<Spinner />
 				) : !showTable ? (
-					<AppGrid apps={apps} searching={props.searching} />
+					<AppGroupsGrid apps={apps} groups={groups} searching={Boolean(props.searching)} />
 				) : (
 					<AppTable openFormForUpdating={openFormForUpdating} />
 				)}

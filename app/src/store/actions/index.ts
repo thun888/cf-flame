@@ -29,6 +29,11 @@ import type {
 	ReorderAppsAction,
 	SortAppsAction,
 	SetEditAppAction,
+	GetAppGroupsAction,
+	AddAppGroupAction,
+	UpdateAppGroupAction,
+	DeleteAppGroupAction,
+	ReorderAppGroupsAction,
 } from "./app";
 
 import type {
@@ -79,6 +84,11 @@ export type Action =
 	| ReorderAppsAction
 	| SortAppsAction
 	| SetEditAppAction
+	| GetAppGroupsAction
+	| AddAppGroupAction
+	| UpdateAppGroupAction
+	| DeleteAppGroupAction
+	| ReorderAppGroupsAction
 	// Categories
 	| GetCategoriesAction<any>
 	| AddCategoryAction

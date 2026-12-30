@@ -29,6 +29,12 @@ export enum ActionType {
 	reorderApps = "REORDER_APPS",
 	sortApps = "SORT_APPS",
 	setEditApp = "SET_EDIT_APP",
+	// APP GROUPS
+	getAppGroupsSuccess = "GET_APP_GROUPS_SUCCESS",
+	addAppGroup = "ADD_APP_GROUP",
+	updateAppGroup = "UPDATE_APP_GROUP",
+	deleteAppGroup = "DELETE_APP_GROUP",
+	reorderAppGroups = "REORDER_APP_GROUPS",
 	// CATEGORES
 	getCategories = "GET_CATEGORIES",
 	getCategoriesSuccess = "GET_CATEGORIES_SUCCESS",

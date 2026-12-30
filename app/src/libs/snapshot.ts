@@ -1,4 +1,13 @@
-import type { App, Bookmark, Category, Config, Query, Theme, WeatherSettings } from "../interfaces";
+import type {
+	App,
+	AppGroup,
+	Bookmark,
+	Category,
+	Config,
+	Query,
+	Theme,
+	WeatherSettings,
+} from "../interfaces";
 import { createDefaultBackgroundConfig, normalizeBackgroundConfig } from "../backgrounds/config";
 
 export const SCHEMA_VERSION = 1;
@@ -6,6 +15,7 @@ export const SCHEMA_VERSION = 1;
 export interface SnapshotData {
 	config: Config;
 	apps: Array<App>;
+	appGroups: Array<AppGroup>;
 	categories: Array<Category>;
 	themes: Array<Theme>;
 	queries: Array<Query>;
@@ -72,6 +82,7 @@ export function createDefaultSnapshot(): SyncSnapshot {
 		data: {
 			config: structuredCloneSafe(defaultConfig),
 			apps: [],
+			appGroups: [],
 			categories: [],
 			themes: [],
 			queries: [],
@@ -172,13 +183,28 @@ export function normalizeConfig(raw: unknown): Config {
 }
 
 export function normalizeSnapshot(raw: SyncSnapshot): SyncSnapshot {
+	const rawGroups = Array.isArray(raw.data.appGroups) ? raw.data.appGroups : [];
+	const seenGroupIds = new Set<string>();
+	const appGroups: Array<AppGroup> = [];
+	for (const item of rawGroups) {
+		const group = coerceAppGroup(item);
+		if (group && !seenGroupIds.has(group.id)) {
+			seenGroupIds.add(group.id);
+			appGroups.push(group);
+		}
+	}
+	const apps = (raw.data.apps ?? []).map((item) => {
+		const app = coerceApp(item);
+		return { ...app, groupId: seenGroupIds.has(app.groupId) ? app.groupId : "" };
+	});
 	return {
 		schemaVersion: raw.schemaVersion,
 		updatedAt: raw.updatedAt,
 		data: {
 			config: normalizeConfig(raw.data.config),
-			apps: raw.data.apps ?? [],
-			categories: raw.data.categories ?? [],
+			apps,
+			appGroups,
+			categories: (raw.data.categories ?? []).map((item) => coerceCategory(item)),
 			themes: raw.data.themes ?? [],
 			queries: raw.data.queries ?? [],
 		},
@@ -207,6 +233,9 @@ export function validateSnapshotShape(value: unknown): string | null {
 		if (!Array.isArray(data[key])) {
 			return `data.${key} must be an array`;
 		}
+	}
+	if (data.appGroups !== undefined && !Array.isArray(data.appGroups)) {
+		return "data.appGroups must be an array";
 	}
 	return null;
 }
@@ -254,6 +283,25 @@ export function coerceCategory(raw: unknown): Category {
 	};
 }
 
+export function coerceAppGroup(raw: unknown): AppGroup | null {
+	if (!isPlainObject(raw)) {
+		return null;
+	}
+	const id = String(raw.id ?? "");
+	const name = typeof raw.name === "string" ? raw.name.trim() : "";
+	if (!id || !name) {
+		return null;
+	}
+	const now = new Date().toISOString();
+	return {
+		id,
+		name,
+		orderId: typeof raw.orderId === "number" ? raw.orderId : 0,
+		createdAt: typeof raw.createdAt === "string" ? raw.createdAt : now,
+		updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : now,
+	};
+}
+
 export function coerceApp(raw: unknown): App {
 	const a = isPlainObject(raw) ? raw : {};
 	const now = new Date().toISOString();
@@ -263,6 +311,7 @@ export function coerceApp(raw: unknown): App {
 		url: typeof a.url === "string" ? a.url : "",
 		icon: typeof a.icon === "string" ? a.icon : "",
 		description: typeof a.description === "string" ? a.description : "",
+		groupId: typeof a.groupId === "string" ? a.groupId : "",
 		isPinned: Boolean(a.isPinned),
 		isPublic: a.isPublic === undefined ? true : Boolean(a.isPublic),
 		orderId: typeof a.orderId === "number" ? a.orderId : 0,

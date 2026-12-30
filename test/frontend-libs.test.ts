@@ -87,6 +87,8 @@ describe("migrations", () => {
 		expect(data.categories[0].bookmarks[0].id).toBe("100");
 		expect(data.categories[0].bookmarks[0].categoryId).toBe("10");
 		expect(data.apps[0].description).toBe("Docs");
+		expect(data.apps[0].groupId).toBe("");
+		expect(data.appGroups).toEqual([]);
 
 		// Legacy weatherapi credentials are dropped; QWeather settings start disabled.
 		expect(data.config.weather.enabled).toBe(false);

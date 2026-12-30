@@ -22,7 +22,7 @@ interface Props {
 
 export const AppTable = (props: Props): JSX.Element => {
 	const {
-		apps: { apps },
+		apps: { apps, groups },
 		config: { config },
 	} = useSelector((state: State) => state);
 
@@ -94,7 +94,7 @@ export const AppTable = (props: Props): JSX.Element => {
 			<DragDropContext onDragEnd={dragEndHanlder}>
 				<Droppable droppableId="apps">
 					{(provided) => (
-						<Table headers={["名称", "网址", "图标", "操作"]} innerRef={provided.innerRef}>
+						<Table headers={["名称", "网址", "图标", "分组", "操作"]} innerRef={provided.innerRef}>
 							{localApps.map((app: App, index): JSX.Element => {
 								return (
 									<Draggable key={app.id} draggableId={app.id.toString()} index={index}>
@@ -112,9 +112,12 @@ export const AppTable = (props: Props): JSX.Element => {
 													ref={provided.innerRef}
 													style={style}
 												>
-													<td style={{ width: "200px" }}>{app.name}</td>
-													<td style={{ width: "200px" }}>{app.url}</td>
-													<td style={{ width: "200px" }}>{app.icon}</td>
+													<td style={{ width: "160px" }}>{app.name}</td>
+													<td style={{ width: "180px" }}>{app.url}</td>
+													<td style={{ width: "150px" }}>{app.icon}</td>
+													<td style={{ width: "110px" }}>
+														{groups.find((group) => group.id === app.groupId)?.name ?? "未分组"}
+													</td>
 
 													{!snapshot.isDragging && (
 														<TableActions

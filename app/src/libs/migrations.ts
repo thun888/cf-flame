@@ -67,6 +67,7 @@ export function migrateV0ToV1(raw: unknown): SyncSnapshot {
 		data: {
 			config: normalizeConfig(configSource),
 			apps,
+			appGroups: [],
 			categories,
 			themes,
 			queries,

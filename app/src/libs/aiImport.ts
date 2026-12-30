@@ -1,4 +1,4 @@
-import type { App, Category } from "../interfaces";
+import type { App, AppGroup, Category } from "../interfaces";
 import { newId } from "./ids";
 
 export const IMPORT_FORMAT = "flame-import";
@@ -21,6 +21,7 @@ export interface ImportAppInput {
 	icon: string;
 	description: string;
 	pinned: boolean;
+	group: string;
 }
 
 export interface ImportBookmarkInput {
@@ -45,6 +46,7 @@ export type ImportMode = "merge" | "replace";
 export interface ImportSummary {
 	mode: ImportMode;
 	appsAdded: number;
+	appGroupsAdded: number;
 	appsSkipped: number;
 	categoriesAdded: number;
 	categoriesMerged: number;
@@ -54,6 +56,7 @@ export interface ImportSummary {
 
 export interface ImportContent {
 	apps: Array<App>;
+	appGroups: Array<AppGroup>;
 	categories: Array<Category>;
 }
 
@@ -216,7 +219,7 @@ function parseApps(raw: unknown): Array<ImportAppInput> {
 		if (!isPlainObject(item)) {
 			fail(`${path} 必须是对象`);
 		}
-		checkKeys(item, ["name", "url", "icon", "description", "pinned"], path);
+		checkKeys(item, ["name", "url", "icon", "description", "pinned", "group"], path);
 		return {
 			name: readText(item.name, `${path}.name`, { required: true, max: LIMITS.name }),
 			url: readUrl(item.url, `${path}.url`),
@@ -225,6 +228,7 @@ function parseApps(raw: unknown): Array<ImportAppInput> {
 				max: LIMITS.description,
 			}),
 			pinned: readBool(item.pinned, `${path}.pinned`),
+			group: readText(item.group, `${path}.group`, { max: LIMITS.name }),
 		};
 	});
 }
@@ -354,11 +358,41 @@ export function applyImportBundle(
 	const summary: ImportSummary = {
 		mode,
 		appsAdded: 0,
+		appGroupsAdded: 0,
 		appsSkipped: 0,
 		categoriesAdded: 0,
 		categoriesMerged: 0,
 		bookmarksAdded: 0,
 		bookmarksSkipped: 0,
+	};
+
+	const appGroups: Array<AppGroup> =
+		mode === "replace" ? [] : (current.appGroups ?? []).map((group) => ({ ...group }));
+	const groupsByName = new Map<string, AppGroup>(
+		appGroups.map((group) => [nameKey(group.name), group]),
+	);
+	let appGroupOrder = nextOrder(appGroups);
+	const resolveGroupId = (rawName: string | undefined): string => {
+		const trimmed = (rawName ?? "").trim();
+		if (!trimmed) {
+			return "";
+		}
+		const key = nameKey(trimmed);
+		let group = groupsByName.get(key);
+		if (!group) {
+			group = {
+				id: newId(),
+				name: trimmed,
+				orderId: appGroupOrder,
+				createdAt: now,
+				updatedAt: now,
+			};
+			appGroupOrder += 1;
+			appGroups.push(group);
+			groupsByName.set(key, group);
+			summary.appGroupsAdded += 1;
+		}
+		return group.id;
 	};
 
 	const apps: Array<App> = mode === "replace" ? [] : current.apps.map((app) => ({ ...app }));
@@ -377,6 +411,7 @@ export function applyImportBundle(
 			url: input.url,
 			icon: input.icon,
 			description: input.description,
+			groupId: resolveGroupId(input.group),
 			isPublic: true,
 			isPinned: input.pinned,
 			orderId: appOrder,
@@ -451,19 +486,28 @@ export function applyImportBundle(
 		}
 	}
 
-	return { apps, categories, summary };
+	return { apps, appGroups, categories, summary };
 }
 
 export function formatImportSummary(summary: ImportSummary): string {
 	const action = summary.mode === "replace" ? "已替换现有应用与书签" : "已合并到现有数据";
 	const skipped = summary.appsSkipped + summary.bookmarksSkipped;
 	const suffix = skipped > 0 ? `，跳过重复 ${skipped} 项` : "";
-	return `${action}：新增应用 ${summary.appsAdded} 个、分类 ${summary.categoriesAdded} 个、书签 ${summary.bookmarksAdded} 个${suffix}。`;
+	const groups = summary.appGroupsAdded > 0 ? `（新建分组 ${summary.appGroupsAdded} 个）` : "";
+	return `${action}：新增应用 ${summary.appsAdded} 个${groups}、分类 ${summary.categoriesAdded} 个、书签 ${summary.bookmarksAdded} 个${suffix}。`;
 }
 
-export function buildCurrentDataContext(apps: Array<App>, categories: Array<Category>): string {
+export function buildCurrentDataContext(
+	apps: Array<App>,
+	categories: Array<Category>,
+	appGroups: Array<AppGroup> = [],
+): string {
+	const groupNames = new Map(appGroups.map((group) => [group.id, group.name]));
 	const data = {
-		apps: apps.map((app) => ({ name: app.name, url: app.url })),
+		apps: apps.map((app) => {
+			const group = groupNames.get(app.groupId);
+			return group ? { name: app.name, url: app.url, group } : { name: app.name, url: app.url };
+		}),
 		categories: categories.map((category) => ({
 			name: category.name,
 			bookmarks: category.bookmarks.map((bookmark) => ({

@@ -12,13 +12,7 @@ import type { ApiError } from "./apiClient";
 import { bus } from "./bus";
 import { migrateSnapshot } from "./migrations";
 import { repository } from "./repository";
-import {
-	SCHEMA_VERSION,
-	defaultConfig,
-	normalizeConfig,
-	normalizeSnapshot,
-	validateSnapshotShape,
-} from "./snapshot";
+import { SCHEMA_VERSION, defaultConfig, normalizeConfig, normalizeSnapshot } from "./snapshot";
 import type { SyncSnapshot, SyncState } from "./snapshot";
 
 const META_TOKEN = "token";
@@ -78,6 +72,7 @@ function snapshotFromState(state: State, updatedAt = new Date().toISOString()): 
 		data: {
 			config: state.config.config,
 			apps: state.apps.apps,
+			appGroups: state.apps.groups,
 			categories: state.bookmarks.categories,
 			themes: state.theme.userThemes,
 			queries: state.config.customQueries,
@@ -318,7 +313,7 @@ class SyncEngine {
 		if (candidate.schemaVersion !== SCHEMA_VERSION) {
 			return null;
 		}
-		return candidate;
+		return normalizeSnapshot(candidate);
 	}
 
 	async hydrateFromSnapshot(snapshot: SyncSnapshot): Promise<void> {
@@ -334,6 +329,10 @@ class SyncEngine {
 		store.dispatch({
 			type: ActionType.getAppsSuccess,
 			payload: snapshot.data.apps,
+		});
+		store.dispatch({
+			type: ActionType.getAppGroupsSuccess,
+			payload: snapshot.data.appGroups ?? [],
 		});
 		store.dispatch({
 			type: ActionType.getCategoriesSuccess,
@@ -770,6 +769,7 @@ class SyncEngine {
 			data: {
 				config: defaultConfig,
 				apps: [],
+				appGroups: [],
 				categories: [],
 				themes: [],
 				queries: [],
@@ -795,10 +795,7 @@ class SyncEngine {
 				message: error instanceof Error ? error.message : "迁移失败",
 			};
 		}
-		const imported =
-			migrated.fromVersion === SCHEMA_VERSION && validateSnapshotShape(migrated.snapshot) === null
-				? migrated.snapshot
-				: normalizeSnapshot(migrated.snapshot);
+		const imported = normalizeSnapshot(migrated.snapshot);
 		const current = await this.loadSnapshot();
 		if (current) {
 			await repository.addConflict(current, "before-import");
@@ -842,12 +839,20 @@ class SyncEngine {
 		const state = store.getState();
 		const result = applyImportBundle(
 			parsed.bundle,
-			{ apps: state.apps.apps, categories: state.bookmarks.categories },
+			{
+				apps: state.apps.apps,
+				appGroups: state.apps.groups,
+				categories: state.bookmarks.categories,
+			},
 			mode,
 		);
 		store.dispatch({
 			type: ActionType.importContent,
-			payload: { apps: result.apps, categories: result.categories },
+			payload: {
+				apps: result.apps,
+				appGroups: result.appGroups,
+				categories: result.categories,
+			},
 		});
 		return { ok: true, summary: result.summary };
 	}

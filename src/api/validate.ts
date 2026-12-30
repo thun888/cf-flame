@@ -105,6 +105,7 @@ export function validateSnapshot(
 	const config: JsonObject = configValue;
 
 	const appsValue = data.apps;
+	const appGroupsValue = data.appGroups;
 	const categoriesValue = data.categories;
 	const themesValue = data.themes;
 	const queriesValue = data.queries;
@@ -122,6 +123,15 @@ export function validateSnapshot(
 			},
 		};
 	}
+	if (appGroupsValue !== undefined && !isJsonArray(appGroupsValue)) {
+		return {
+			ok: false,
+			error: {
+				code: "INVALID_SNAPSHOT",
+				reason: "data.appGroups must be an array",
+			},
+		};
+	}
 
 	const complexity = checkComplexity(value);
 	if (complexity) {
@@ -134,6 +144,7 @@ export function validateSnapshot(
 		data: {
 			config,
 			apps: appsValue,
+			appGroups: appGroupsValue ?? [],
 			categories: categoriesValue,
 			themes: themesValue,
 			queries: queriesValue,

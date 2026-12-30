@@ -23,6 +23,7 @@ export interface SyncSnapshot {
 	data: {
 		config: JsonObject;
 		apps: Array<JsonValue>;
+		appGroups: Array<JsonValue>;
 		categories: Array<JsonValue>;
 		themes: Array<JsonValue>;
 		queries: Array<JsonValue>;

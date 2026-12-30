@@ -56,6 +56,7 @@ export const AiImportSettings = (): JSX.Element => {
 	const dispatch = useDispatch();
 	const { createNotification } = bindActionCreators(actionCreators, dispatch);
 	const apps = useSelector((state: State) => state.apps.apps);
+	const appGroups = useSelector((state: State) => state.apps.groups);
 	const categories = useSelector((state: State) => state.bookmarks.categories);
 
 	const [copied, setCopied] = useState<"skill" | "skillWithData" | null>(null);
@@ -76,7 +77,7 @@ export const AiImportSettings = (): JSX.Element => {
 	);
 
 	const buildSkillWithData = (): string =>
-		`${AI_IMPORT_SKILL}\n\n## 当前站点已有数据（仅供去重参考，不要重复输出）\n\n\`\`\`json\n${buildCurrentDataContext(apps, categories)}\n\`\`\`\n`;
+		`${AI_IMPORT_SKILL}\n\n## 当前站点已有数据（仅供去重参考，不要重复输出）\n\n\`\`\`json\n${buildCurrentDataContext(apps, categories, appGroups)}\n\`\`\`\n`;
 
 	const handleCopy = async (text: string, kind: "skill" | "skillWithData") => {
 		const ok = await copyText(text);

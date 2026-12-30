@@ -1,11 +1,12 @@
 import { ActionType } from "../action-types";
 import type { Action } from "../actions/index";
-import type { App } from "../../interfaces";
+import type { App, AppGroup } from "../../interfaces";
 import { sortData } from "../../utility/sortData";
 
 interface AppsState {
 	loading: boolean;
 	apps: Array<App>;
+	groups: Array<AppGroup>;
 	errors: string | undefined;
 	appInUpdate: App | null;
 }
@@ -13,6 +14,7 @@ interface AppsState {
 const initialState: AppsState = {
 	loading: true,
 	apps: [],
+	groups: [],
 	errors: undefined,
 	appInUpdate: null,
 };
@@ -88,11 +90,52 @@ export const appsReducer = (state: AppsState = initialState, action: Action): Ap
 			};
 		}
 
+		case ActionType.getAppGroupsSuccess: {
+			return {
+				...state,
+				groups: action.payload || [],
+			};
+		}
+
+		case ActionType.addAppGroup: {
+			return {
+				...state,
+				groups: [...state.groups, action.payload],
+			};
+		}
+
+		case ActionType.updateAppGroup: {
+			return {
+				...state,
+				groups: state.groups.map((group) =>
+					group.id === action.payload.id ? action.payload : group,
+				),
+			};
+		}
+
+		case ActionType.deleteAppGroup: {
+			return {
+				...state,
+				groups: state.groups.filter((group) => group.id !== action.payload),
+				apps: state.apps.map((app) =>
+					app.groupId === action.payload ? { ...app, groupId: "" } : app,
+				),
+			};
+		}
+
+		case ActionType.reorderAppGroups: {
+			return {
+				...state,
+				groups: action.payload,
+			};
+		}
+
 		case ActionType.importContent: {
 			return {
 				...state,
 				loading: false,
 				apps: action.payload.apps,
+				groups: action.payload.appGroups,
 			};
 		}
 

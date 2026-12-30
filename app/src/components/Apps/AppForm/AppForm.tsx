@@ -16,7 +16,7 @@ interface Props {
 }
 
 export const AppForm = ({ modalHandler }: Props): JSX.Element => {
-	const { appInUpdate } = useSelector((state: State) => state.apps);
+	const { appInUpdate, groups } = useSelector((state: State) => state.apps);
 
 	const dispatch = useDispatch();
 	const { addApp, updateApp, setEditApp, createNotification } = bindActionCreators(
@@ -80,6 +80,7 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
 			data.append("name", formData.name);
 			data.append("description", formData.description);
 			data.append("url", formData.url);
+			data.append("groupId", formData.groupId || "");
 			data.append("isPublic", `${formData.isPublic ? 1 : 0}`);
 
 			return data;
@@ -134,6 +135,25 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
 					value={formData.url}
 					onChange={(e) => inputChangeHandler(e)}
 				/>
+			</InputGroup>
+
+			{/* GROUP */}
+			<InputGroup>
+				<label htmlFor="groupId">所属分组</label>
+				<select
+					name="groupId"
+					id="groupId"
+					value={formData.groupId || ""}
+					onChange={(e) => inputChangeHandler(e)}
+				>
+					<option value="">未分组</option>
+					{groups.map((group) => (
+						<option key={group.id} value={group.id}>
+							{group.name}
+						</option>
+					))}
+				</select>
+				<span>可在“分组”中管理应用分组</span>
 			</InputGroup>
 
 			{/* DESCRIPTION */}
